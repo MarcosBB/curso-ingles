@@ -1,0 +1,82 @@
+# arquivo	voz	lento(s/n)	texto
+01-preposicoes/in-tempo-1	ava	s	My birthday is in July.
+01-preposicoes/in-tempo-2	ava	s	I was born in 1995.
+01-preposicoes/in-tempo-3	ava	s	It's very hot in the summer.
+01-preposicoes/in-tempo-4	ava	s	I drink coffee in the morning.
+01-preposicoes/on-tempo-1	ava	s	The meeting is on Monday.
+01-preposicoes/on-tempo-2	ava	s	My birthday is on July tenth.
+01-preposicoes/on-tempo-3	ava	s	We have a big party on New Year's Eve.
+01-preposicoes/at-tempo-1	ava	s	The class starts at eight o'clock.
+01-preposicoes/at-tempo-2	ava	s	I go to bed at midnight.
+01-preposicoes/at-tempo-3	ava	s	I like to read at night.
+01-preposicoes/in-lugar-1	ava	s	The keys are in my bag.
+01-preposicoes/in-lugar-2	ava	s	She lives in London.
+01-preposicoes/in-lugar-3	ava	s	There's a cat in the car.
+01-preposicoes/on-lugar-1	ava	s	The book is on the table.
+01-preposicoes/on-lugar-2	ava	s	There's a picture on the wall.
+01-preposicoes/on-lugar-3	ava	s	I'm on the bus.
+01-preposicoes/at-lugar-1	ava	s	I'm at home.
+01-preposicoes/at-lugar-2	ava	s	Let's meet at the bus stop.
+01-preposicoes/at-lugar-3	ava	s	She is at work.
+01-preposicoes/dialogo-1	ava	s	Hi, Tom! Are you free on Saturday?
+01-preposicoes/dialogo-2	andrew	s	In the morning, no. I'm at the gym at nine.
+01-preposicoes/dialogo-3	ava	s	What about in the afternoon?
+01-preposicoes/dialogo-4	andrew	s	Sure! Let's meet at the café on Main Street at three.
+01-preposicoes/dialogo-5	ava	s	Great! See you on Saturday.
+01-preposicoes/ditado-1	andrew	s	We go to the beach in December.
+01-preposicoes/ditado-2	andrew	s	The party is at Anna's house on Friday.
+01-preposicoes/ditado-3	andrew	s	My phone is on the kitchen table.
+01-preposicoes/fala-1-pergunta	andrew	n	What time do you wake up?
+01-preposicoes/fala-1-resposta	ava	s	I wake up at seven o'clock.
+01-preposicoes/fala-2-pergunta	andrew	n	Where do you live?
+01-preposicoes/fala-2-resposta	ava	s	I live in São Paulo, in Brazil.
+01-preposicoes/fala-3-pergunta	andrew	n	When is your birthday?
+01-preposicoes/fala-3-resposta	ava	s	My birthday is in March. It's on March fifth.
+01-preposicoes/fala-4-pergunta	andrew	n	Where are you right now?
+01-preposicoes/fala-4-resposta	ava	s	I'm at home. I'm on the sofa.
+01-preposicoes/exercicio-1	ava	n	I wake up at seven a.m.
+01-preposicoes/exercicio-2	ava	n	We met in 2019.
+01-preposicoes/exercicio-3	ava	n	The kids are at school.
+01-preposicoes/exercicio-4	ava	n	My flight is on Tuesday.
+01-preposicoes/exercicio-5	ava	n	The milk is in the fridge.
+01-preposicoes/exercicio-6	ava	n	Your phone is on the sofa.
+01-preposicoes/exercicio-7	ava	n	I usually study in the evening.
+01-preposicoes/exercicio-8	ava	n	See you at the weekend!
+02-passado/ed-t	andrew	s	worked. watched. stopped. talked.
+02-passado/ed-d	andrew	s	played. called. lived. opened.
+02-passado/ed-id	andrew	s	wanted. needed. visited. started.
+02-passado/reg-1	ava	s	I worked late yesterday.
+02-passado/reg-2	ava	s	We watched a movie last night.
+02-passado/reg-3	ava	s	She played the guitar at the party.
+02-passado/reg-4	ava	s	I called my mom on Sunday.
+02-passado/reg-5	ava	s	He visited his grandma last week.
+02-passado/reg-6	ava	s	They needed help with the bags.
+02-passado/irr-go	andrew	s	go. went. I went to the market yesterday.
+02-passado/irr-have	andrew	s	have. had. We had pizza for dinner.
+02-passado/irr-see	andrew	s	see. saw. I saw a great movie last night.
+02-passado/irr-eat	andrew	s	eat. ate. She ate all the cake.
+02-passado/irr-make	andrew	s	make. made. My dad made breakfast.
+02-passado/irr-get	andrew	s	get. got. I got a new job last month.
+02-passado/irr-take	andrew	s	take. took. We took a taxi to the airport.
+02-passado/irr-buy	andrew	s	buy. bought. He bought a new car.
+02-passado/irr-come	andrew	s	come. came. They came home late.
+02-passado/irr-do	andrew	s	do. did. I did my homework.
+02-passado/neg-1	ava	s	I didn't go to work yesterday.
+02-passado/neg-2	ava	s	She didn't call me.
+02-passado/neg-3	ava	s	We didn't have time.
+02-passado/perg-1	andrew	s	Did you sleep well? Yes, I did.
+02-passado/perg-2	andrew	s	Did she like the movie? No, she didn't.
+02-passado/perg-3	andrew	s	What did you do last weekend?
+02-passado/perg-4	andrew	s	Where did you go on vacation?
+02-passado/historia	andrew	s	Last Saturday, I woke up late. I had breakfast at ten, and then I went to the park with my sister. We walked for an hour and took a lot of pictures. In the afternoon, we visited our grandparents. My grandma made a delicious chocolate cake. I didn't watch TV at night. I was very tired, so I went to bed early.
+02-passado/fala-1-pergunta	ava	n	What did you do yesterday?
+02-passado/fala-1-resposta	andrew	s	Yesterday I worked from home and cooked dinner.
+02-passado/fala-2-pergunta	ava	n	What did you eat last night?
+02-passado/fala-2-resposta	andrew	s	I ate rice, beans and chicken.
+02-passado/fala-3-pergunta	ava	n	Where did you go last weekend?
+02-passado/fala-3-resposta	andrew	s	I went to the beach with my friends.
+02-passado/fala-4-pergunta	ava	n	Did you watch a movie this week?
+02-passado/fala-4-resposta	andrew	s	Yes, I did. I watched a comedy on Tuesday.
+02-passado/ditado-1	ava	s	I bought a new phone last month.
+02-passado/ditado-2	ava	s	Did you see the game yesterday?
+02-passado/ditado-3	ava	s	We didn't have time for lunch.
