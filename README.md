@@ -8,15 +8,15 @@ Feito para ser lido no **GitCourse**: abra a pasta [`modulos/`](modulos/) no lei
 
 | Módulo | Lição |
 |---|---|
-| 01 · Preposições | [In, On, At](modulos/01-preposicoes/01-in-on-at.md) |
-| 02 · Passado | [Frases no passado (Simple Past)](modulos/02-passado/01-frases-no-passado.md) |
+| 01 · Preposições | [In, On, At](modulos/01-preposicoes/01-in-on-at.mdx) |
+| 02 · Passado | [Frases no passado (Simple Past)](modulos/02-passado/01-frases-no-passado.mdx) |
 
 > 🧪 Versão experimental: só duas lições por enquanto.
 
 ## Estrutura
 
 ```
-modulos/<NN-topico>/<NN-licao>.md   lições (ordem pelo número)
+modulos/<NN-topico>/<NN-licao>.mdx  lições (ordem pelo número)
 audios/<NN-topico>/*.mp3            áudios de cada lição (normal e "-lento")
 audios/roteiro.tsv                  texto, voz e velocidade de cada áudio
 scripts/gerar-audios.sh             gera os mp3 a partir do roteiro
@@ -32,4 +32,4 @@ scripts/gerar-audios.sh          # gera só os que faltam
 scripts/gerar-audios.sh --force  # regera tudo
 ```
 
-Nas lições, os links de áudio apontam para o jsDelivr (`cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/...`), que serve os mp3 do repositório com o tipo certo para o navegador tocar direto.
+Nas lições (`.mdx`), cada áudio é um botão `<Ouvir src="<NN-topico>/<arquivo>" />` (com `lento` para a versão devagar) que toca o mp3 na própria página. O componente fica no topo de cada lição e busca o arquivo no jsDelivr (`cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/...`), que serve os mp3 do repositório com o tipo certo para o navegador tocar direto.

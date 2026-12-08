@@ -1,0 +1,214 @@
+export const AUDIOS = "https://cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/audios/"
+
+export const player = { audio: null, botao: null }
+
+export const marcar = (botao, tocando) => {
+  if (!botao) return
+  botao.style.background = tocando ? "#2563eb" : "#eef2ff"
+  botao.style.color = tocando ? "#fff" : "#1e3a8a"
+}
+
+export const tocar = (url, botao) => {
+  const { audio, botao: anterior } = player
+  if (audio) {
+    audio.pause()
+    marcar(anterior, false)
+    player.audio = null
+    player.botao = null
+    if (anterior === botao) return
+  }
+  const novo = new window.Audio(url)
+  player.audio = novo
+  player.botao = botao
+  marcar(botao, true)
+  const fim = () => {
+    if (player.audio === novo) {
+      marcar(botao, false)
+      player.audio = null
+      player.botao = null
+    }
+  }
+  novo.addEventListener("ended", fim)
+  novo.addEventListener("error", fim)
+  novo.play().catch(fim)
+}
+
+export const Ouvir = ({ src, lento, children }) => (
+  <button
+    type="button"
+    title={lento ? "Tocar mais devagar" : "Tocar"}
+    onClick={(e) => tocar(AUDIOS + src + (lento ? "-lento" : "") + ".mp3", e.currentTarget)}
+    style={{ display: "inline-flex", alignItems: "center", gap: "0.3em", padding: "0.15em 0.6em", margin: "0.1em 0", border: "1px solid #c7d2fe", borderRadius: "999px", background: "#eef2ff", color: "#1e3a8a", font: "inherit", fontSize: "0.9em", cursor: "pointer", whiteSpace: "nowrap" }}
+  >
+    {lento ? "🐢" : "🔊"} {children || (lento ? "devagar" : "ouvir")}
+  </button>
+)
+
+# Frases no passado (Simple Past)
+
+> **Objetivo:** contar o que você fez ontem, no fim de semana ou nas férias, usando o **Simple Past**, e treinar a pronúncia do **-ed**, que é onde todo mundo tropeça.
+
+O **Simple Past** fala de ações **terminadas** num momento do passado: *I worked yesterday*, *We traveled last year*.
+
+Na tabela, 🔊 toca a frase em velocidade normal e 🐢 mais devagar. Depois de ouvir, **pause e repita em voz alta**.
+
+---
+
+## Verbos regulares: + ed
+
+A regra é simples: **verbo + ed**. *work → worked*, *play → played*, *visit → visited*.
+
+| Frase | Ouvir |
+|---|---|
+| I **worked** late yesterday. | <Ouvir src="02-passado/reg-1" /> <Ouvir src="02-passado/reg-1" lento /> |
+| We **watched** a movie last night. | <Ouvir src="02-passado/reg-2" /> <Ouvir src="02-passado/reg-2" lento /> |
+| She **played** the guitar at the party. | <Ouvir src="02-passado/reg-3" /> <Ouvir src="02-passado/reg-3" lento /> |
+| I **called** my mom on Sunday. | <Ouvir src="02-passado/reg-4" /> <Ouvir src="02-passado/reg-4" lento /> |
+| He **visited** his grandma last week. | <Ouvir src="02-passado/reg-5" /> <Ouvir src="02-passado/reg-5" lento /> |
+| They **needed** help with the bags. | <Ouvir src="02-passado/reg-6" /> <Ouvir src="02-passado/reg-6" lento /> |
+
+### 🎧 Os 3 sons do -ed
+
+O **-ed** quase nunca soa como "éd". Ouça cada grupo e repita:
+
+| Som | Quando | Exemplos | Ouvir |
+|---|---|---|---|
+| **/t/** | depois de sons "secos" (k, p, s, sh, ch, f) | worked, watched, stopped, talked | <Ouvir src="02-passado/ed-t" /> <Ouvir src="02-passado/ed-t" lento /> |
+| **/d/** | depois de vogais e sons "vibrados" (l, n, m, v, g...) | played, called, lived, opened | <Ouvir src="02-passado/ed-d" /> <Ouvir src="02-passado/ed-d" lento /> |
+| **/ɪd/** | só depois de **t** ou **d** | wanted, needed, visited, started | <Ouvir src="02-passado/ed-id" /> <Ouvir src="02-passado/ed-id" lento /> |
+
+> ⚠️ *worked* soa como **"uórkt"** (uma sílaba só), não "uór-quéd". Só ganha sílaba extra quando o verbo termina em **t** ou **d**: *want-ed*, *need-ed*.
+
+---
+
+## Verbos irregulares mais usados
+
+Esses não seguem a regra do -ed: precisam ser decorados. Comece por estes 10, que aparecem o tempo todo.
+
+| Presente | Passado | Exemplo | Ouvir |
+|---|---|---|---|
+| go | **went** | I went to the market yesterday. | <Ouvir src="02-passado/irr-go" /> <Ouvir src="02-passado/irr-go" lento /> |
+| have | **had** | We had pizza for dinner. | <Ouvir src="02-passado/irr-have" /> <Ouvir src="02-passado/irr-have" lento /> |
+| see | **saw** | I saw a great movie last night. | <Ouvir src="02-passado/irr-see" /> <Ouvir src="02-passado/irr-see" lento /> |
+| eat | **ate** | She ate all the cake. | <Ouvir src="02-passado/irr-eat" /> <Ouvir src="02-passado/irr-eat" lento /> |
+| make | **made** | My dad made breakfast. | <Ouvir src="02-passado/irr-make" /> <Ouvir src="02-passado/irr-make" lento /> |
+| get | **got** | I got a new job last month. | <Ouvir src="02-passado/irr-get" /> <Ouvir src="02-passado/irr-get" lento /> |
+| take | **took** | We took a taxi to the airport. | <Ouvir src="02-passado/irr-take" /> <Ouvir src="02-passado/irr-take" lento /> |
+| buy | **bought** | He bought a new car. | <Ouvir src="02-passado/irr-buy" /> <Ouvir src="02-passado/irr-buy" lento /> |
+| come | **came** | They came home late. | <Ouvir src="02-passado/irr-come" /> <Ouvir src="02-passado/irr-come" lento /> |
+| do | **did** | I did my homework. | <Ouvir src="02-passado/irr-do" /> <Ouvir src="02-passado/irr-do" lento /> |
+
+---
+
+## Negativa: didn't + verbo normal
+
+Para negar, use **didn't** e o verbo volta para a forma normal (sem -ed, sem forma irregular).
+
+| Frase | Ouvir |
+|---|---|
+| I **didn't go** to work yesterday. | <Ouvir src="02-passado/neg-1" /> <Ouvir src="02-passado/neg-1" lento /> |
+| She **didn't call** me. | <Ouvir src="02-passado/neg-2" /> <Ouvir src="02-passado/neg-2" lento /> |
+| We **didn't have** time. | <Ouvir src="02-passado/neg-3" /> <Ouvir src="02-passado/neg-3" lento /> |
+
+> ❌ *I didn't **went***. ✅ *I didn't **go***. O **didn't** já carrega o passado.
+
+---
+
+## Perguntas: Did + sujeito + verbo normal
+
+| Frase | Ouvir |
+|---|---|
+| **Did** you **sleep** well? Yes, I did. | <Ouvir src="02-passado/perg-1" /> <Ouvir src="02-passado/perg-1" lento /> |
+| **Did** she **like** the movie? No, she didn't. | <Ouvir src="02-passado/perg-2" /> <Ouvir src="02-passado/perg-2" lento /> |
+| What **did** you **do** last weekend? | <Ouvir src="02-passado/perg-3" /> <Ouvir src="02-passado/perg-3" lento /> |
+| Where **did** you **go** on vacation? | <Ouvir src="02-passado/perg-4" /> <Ouvir src="02-passado/perg-4" lento /> |
+
+Respostas curtas: **Yes, I did.** / **No, I didn't.** Não repita o verbo principal.
+
+---
+
+## Marcadores de tempo
+
+Palavras que avisam "isso é passado":
+
+- **yesterday**, **yesterday morning**
+- **last** night / last week / last year (sem *the*!)
+- two days **ago**, a month **ago**
+- **in** 2010, **on** Monday, **at** 8 o'clock. Lembra da [lição de in, on, at](../01-preposicoes/01-in-on-at.mdx#tempo)?
+
+---
+
+## 🎧 Listening: "My weekend"
+
+1. Ouça a história **sem ler** o texto. Tente entender a ideia geral.
+2. Responda as perguntas abaixo.
+3. Ouça de novo lendo o texto, e por fim leia **em voz alta junto com o áudio**.
+
+<Ouvir src="02-passado/historia">ouvir a história</Ouvir> <Ouvir src="02-passado/historia" lento />
+
+**Perguntas**
+
+1. What time did he have breakfast?
+2. Who did he go to the park with?
+3. What did his grandma make?
+4. Did he watch TV at night?
+
+**Texto**
+
+> Last Saturday, I **woke up** late. I **had** breakfast at ten, and then I **went** to the park with my sister. We **walked** for an hour and **took** a lot of pictures. In the afternoon, we **visited** our grandparents. My grandma **made** a delicious chocolate cake. I **didn't watch** TV at night. I **was** very tired, so I **went** to bed early.
+
+Respostas no [gabarito](#gabarito).
+
+---
+
+## ✍️ Ditado
+
+Ouça e escreva. Atenção ao **-ed** e ao **didn't**.
+
+1. <Ouvir src="02-passado/ditado-1" /> <Ouvir src="02-passado/ditado-1" lento />
+2. <Ouvir src="02-passado/ditado-2" /> <Ouvir src="02-passado/ditado-2" lento />
+3. <Ouvir src="02-passado/ditado-3" /> <Ouvir src="02-passado/ditado-3" lento />
+
+---
+
+## 🗣️ Speaking: conte sobre você
+
+Toque a pergunta, **pause** e responda em voz alta falando da **sua** vida. Depois ouça a resposta modelo.
+
+| Pergunta | Resposta modelo |
+|---|---|
+| <Ouvir src="02-passado/fala-1-pergunta">What did you do yesterday?</Ouvir> | <Ouvir src="02-passado/fala-1-resposta" /> <Ouvir src="02-passado/fala-1-resposta" lento /> |
+| <Ouvir src="02-passado/fala-2-pergunta">What did you eat last night?</Ouvir> | <Ouvir src="02-passado/fala-2-resposta" /> <Ouvir src="02-passado/fala-2-resposta" lento /> |
+| <Ouvir src="02-passado/fala-3-pergunta">Where did you go last weekend?</Ouvir> | <Ouvir src="02-passado/fala-3-resposta" /> <Ouvir src="02-passado/fala-3-resposta" lento /> |
+| <Ouvir src="02-passado/fala-4-pergunta">Did you watch a movie this week?</Ouvir> | <Ouvir src="02-passado/fala-4-resposta" /> <Ouvir src="02-passado/fala-4-resposta" lento /> |
+
+**Desafio extra:** grave um áudio de 30 segundos no celular contando o seu último fim de semana. Use pelo menos 3 verbos irregulares e uma negativa com *didn't*.
+
+**Checklist da lição**
+
+- [ ] Repeti os 3 grupos de som do -ed
+- [ ] Falei em voz alta os 10 verbos irregulares
+- [ ] Entendi a história sem ler o texto
+- [ ] Fiz o ditado
+- [ ] Respondi as 4 perguntas falando de mim
+
+---
+
+## Gabarito
+
+**Listening**
+
+1. He had breakfast **at ten**.
+2. He went **with his sister**.
+3. She made **a chocolate cake**.
+4. **No, he didn't.** He was tired and went to bed early.
+
+**Ditado**
+
+1. I **bought** a new phone last month.
+2. **Did** you **see** the game yesterday?
+3. We **didn't have** time for lunch.
+
+---
+
+⬅️ **Lição anterior:** [In, On, At](../01-preposicoes/01-in-on-at.mdx)
