@@ -2,17 +2,10 @@ export const AUDIOS = "https://cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/au
 
 export const player = { audio: null, botao: null }
 
-export const marcar = (botao, tocando) => {
-  if (!botao) return
-  botao.style.background = tocando ? "#2563eb" : "#eef2ff"
-  botao.style.color = tocando ? "#fff" : "#1e3a8a"
-}
-
 export const tocar = (url, botao) => {
   const { audio, botao: anterior } = player
   if (audio) {
     audio.pause()
-    marcar(anterior, false)
     player.audio = null
     player.botao = null
     if (anterior === botao) return
@@ -20,10 +13,8 @@ export const tocar = (url, botao) => {
   const novo = new window.Audio(url)
   player.audio = novo
   player.botao = botao
-  marcar(botao, true)
   const fim = () => {
     if (player.audio === novo) {
-      marcar(botao, false)
       player.audio = null
       player.botao = null
     }
@@ -38,7 +29,6 @@ export const Ouvir = ({ src, lento, children }) => (
     type="button"
     title={lento ? "Tocar mais devagar" : "Tocar"}
     onClick={(e) => tocar(AUDIOS + src + (lento ? "-lento" : "") + ".mp3", e.currentTarget)}
-    style={{ display: "inline-flex", alignItems: "center", gap: "0.3em", padding: "0.15em 0.6em", margin: "0.1em 0", border: "1px solid #c7d2fe", borderRadius: "999px", background: "#eef2ff", color: "#1e3a8a", font: "inherit", fontSize: "0.9em", cursor: "pointer", whiteSpace: "nowrap" }}
   >
     {lento ? "🐢" : "🔊"} {children || (lento ? "devagar" : "ouvir")}
   </button>
