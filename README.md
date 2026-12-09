@@ -6,17 +6,18 @@ Feito para ser lido no **GitCourse**: abra a pasta [`modulos/`](modulos/) no lei
 
 ## Módulos
 
-| Módulo | Lição |
-|---|---|
-| 01 · Preposições | [In, On, At](modulos/01-preposicoes/01-in-on-at.mdx) |
-| 02 · Passado | [Frases no passado (Simple Past)](modulos/02-passado/01-frases-no-passado.mdx) |
+| Módulo | Lição | Exercícios |
+|---|---|---|
+| 01 · Preposições | [In, On, At](modulos/01-preposicoes/01-in-on-at.mdx) | [Exercícios](modulos/01-preposicoes/02-exercicios.mdx) |
+| 02 · Passado | [Frases no passado (Simple Past)](modulos/02-passado/01-frases-no-passado.mdx) | [Exercícios](modulos/02-passado/02-exercicios.mdx) |
 
 > 🧪 Versão experimental: só duas lições por enquanto.
 
 ## Estrutura
 
 ```
-modulos/<NN-topico>/<NN-licao>.mdx  lições (ordem pelo número)
+modulos/<NN-topico>/01-<licao>.mdx  lição (teoria, exemplos, listening, speaking)
+modulos/<NN-topico>/02-exercicios.mdx  exercícios da lição (ordem pelo número)
 audios/<NN-topico>/*.mp3            áudios de cada lição (normal e "-lento")
 audios/roteiro.tsv                  texto, voz e velocidade de cada áudio
 scripts/gerar-audios.sh             gera os mp3 a partir do roteiro
@@ -34,7 +35,7 @@ scripts/gerar-audios.sh --force  # regera tudo
 
 ## Componentes das lições
 
-As lições são `.mdx` e definem os componentes no próprio topo (só `export`, sem `import`, para funcionar em qualquer leitor MDX). Nenhum tem estilo próprio.
+Lições e exercícios são `.mdx` e definem os componentes no próprio topo (a lição só precisa do `Ouvir`; os exercícios têm todos) — só `export`, sem `import`, para funcionar em qualquer leitor MDX. Nenhum tem estilo próprio.
 
 | Componente | Uso |
 |---|---|
