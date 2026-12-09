@@ -32,4 +32,17 @@ scripts/gerar-audios.sh          # gera só os que faltam
 scripts/gerar-audios.sh --force  # regera tudo
 ```
 
-Nas lições (`.mdx`), cada áudio é um botão `<Ouvir src="<NN-topico>/<arquivo>" />` (com `lento` para a versão devagar) que toca o mp3 na própria página. O componente fica no topo de cada lição e busca o arquivo no jsDelivr (`cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/...`), que serve os mp3 do repositório com o tipo certo para o navegador tocar direto.
+## Componentes das lições
+
+As lições são `.mdx` e definem os componentes no próprio topo (só `export`, sem `import`, para funcionar em qualquer leitor MDX). Nenhum tem estilo próprio.
+
+| Componente | Uso |
+|---|---|
+| `<Ouvir src="02-passado/reg-1" />` | botão que toca o áudio na página (`lento` para a versão devagar; clicar de novo para) |
+| `<Escolha pergunta="..." opcoes={[...]} certa="...">explicação</Escolha>` | múltipla escolha com correção na hora; `certa` aceita lista quando há mais de uma resposta |
+| `<Digitar pergunta="..." audio="..." resposta="..." aceitar={[...]}>explicação</Digitar>` | resposta digitada (ditado e verbos); ignora maiúsculas e pontuação e marca as palavras erradas |
+
+Nos dois exercícios a explicação fica em **Mostrar resposta**, que abre sozinho quando o aluno acerta.
+
+Os áudios vêm do jsDelivr (`cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/...`), que serve os mp3 do repositório com o tipo certo para o navegador tocar direto. Áudio novo só toca depois do push.
+
