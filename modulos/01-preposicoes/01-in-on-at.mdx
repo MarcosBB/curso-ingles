@@ -1,39 +1,3 @@
-export const AUDIOS = "https://cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/audios/"
-
-export const player = { audio: null, botao: null }
-
-export const tocar = (url, botao) => {
-  const { audio, botao: anterior } = player
-  if (audio) {
-    audio.pause()
-    player.audio = null
-    player.botao = null
-    if (anterior === botao) return
-  }
-  const novo = new window.Audio(url)
-  player.audio = novo
-  player.botao = botao
-  const fim = () => {
-    if (player.audio === novo) {
-      player.audio = null
-      player.botao = null
-    }
-  }
-  novo.addEventListener("ended", fim)
-  novo.addEventListener("error", fim)
-  novo.play().catch(fim)
-}
-
-export const Ouvir = ({ src, lento, children }) => (
-  <button
-    type="button"
-    title={lento ? "Tocar mais devagar" : "Tocar"}
-    onClick={(e) => tocar(AUDIOS + src + (lento ? "-lento" : "") + ".mp3", e.currentTarget)}
-  >
-    {lento ? "🐢" : "🔊"} {children || (lento ? "devagar" : "ouvir")}
-  </button>
-)
-
 # In, On, At: preposições de tempo e lugar
 
 > **Objetivo:** saber quando usar **in**, **on** e **at** para falar de *quando* e *onde* algo acontece, e conseguir ouvir e falar essas frases com naturalidade.
@@ -68,26 +32,26 @@ Quanto mais específico, mais você desce: **in** July → **on** July 10th → 
 
 | Frase | Ouvir |
 |---|---|
-| My birthday is **in** July. | <Ouvir src="01-preposicoes/in-tempo-1" /> <Ouvir src="01-preposicoes/in-tempo-1" lento /> |
-| I was born **in** 1995. | <Ouvir src="01-preposicoes/in-tempo-2" /> <Ouvir src="01-preposicoes/in-tempo-2" lento /> |
-| It's very hot **in** the summer. | <Ouvir src="01-preposicoes/in-tempo-3" /> <Ouvir src="01-preposicoes/in-tempo-3" lento /> |
-| I drink coffee **in** the morning. | <Ouvir src="01-preposicoes/in-tempo-4" /> <Ouvir src="01-preposicoes/in-tempo-4" lento /> |
+| My birthday is **in** July. | <Audio src="/audios/01-preposicoes/in-tempo-1.mp3" /> <Audio src="/audios/01-preposicoes/in-tempo-1-lento.mp3" slow /> |
+| I was born **in** 1995. | <Audio src="/audios/01-preposicoes/in-tempo-2.mp3" /> <Audio src="/audios/01-preposicoes/in-tempo-2-lento.mp3" slow /> |
+| It's very hot **in** the summer. | <Audio src="/audios/01-preposicoes/in-tempo-3.mp3" /> <Audio src="/audios/01-preposicoes/in-tempo-3-lento.mp3" slow /> |
+| I drink coffee **in** the morning. | <Audio src="/audios/01-preposicoes/in-tempo-4.mp3" /> <Audio src="/audios/01-preposicoes/in-tempo-4-lento.mp3" slow /> |
 
 ### ON: dias e datas
 
 | Frase | Ouvir |
 |---|---|
-| The meeting is **on** Monday. | <Ouvir src="01-preposicoes/on-tempo-1" /> <Ouvir src="01-preposicoes/on-tempo-1" lento /> |
-| My birthday is **on** July 10th. | <Ouvir src="01-preposicoes/on-tempo-2" /> <Ouvir src="01-preposicoes/on-tempo-2" lento /> |
-| We have a big party **on** New Year's Eve. | <Ouvir src="01-preposicoes/on-tempo-3" /> <Ouvir src="01-preposicoes/on-tempo-3" lento /> |
+| The meeting is **on** Monday. | <Audio src="/audios/01-preposicoes/on-tempo-1.mp3" /> <Audio src="/audios/01-preposicoes/on-tempo-1-lento.mp3" slow /> |
+| My birthday is **on** July 10th. | <Audio src="/audios/01-preposicoes/on-tempo-2.mp3" /> <Audio src="/audios/01-preposicoes/on-tempo-2-lento.mp3" slow /> |
+| We have a big party **on** New Year's Eve. | <Audio src="/audios/01-preposicoes/on-tempo-3.mp3" /> <Audio src="/audios/01-preposicoes/on-tempo-3-lento.mp3" slow /> |
 
 ### AT: horários exatos
 
 | Frase | Ouvir |
 |---|---|
-| The class starts **at** 8 o'clock. | <Ouvir src="01-preposicoes/at-tempo-1" /> <Ouvir src="01-preposicoes/at-tempo-1" lento /> |
-| I go to bed **at** midnight. | <Ouvir src="01-preposicoes/at-tempo-2" /> <Ouvir src="01-preposicoes/at-tempo-2" lento /> |
-| I like to read **at** night. | <Ouvir src="01-preposicoes/at-tempo-3" /> <Ouvir src="01-preposicoes/at-tempo-3" lento /> |
+| The class starts **at** 8 o'clock. | <Audio src="/audios/01-preposicoes/at-tempo-1.mp3" /> <Audio src="/audios/01-preposicoes/at-tempo-1-lento.mp3" slow /> |
+| I go to bed **at** midnight. | <Audio src="/audios/01-preposicoes/at-tempo-2.mp3" /> <Audio src="/audios/01-preposicoes/at-tempo-2-lento.mp3" slow /> |
+| I like to read **at** night. | <Audio src="/audios/01-preposicoes/at-tempo-3.mp3" /> <Audio src="/audios/01-preposicoes/at-tempo-3-lento.mp3" slow /> |
 
 > ⚠️ **Pegadinha:** *in the morning*, *in the afternoon*, *in the evening*... mas **at night**. Não existe "in the night" nesse sentido.
 
@@ -99,25 +63,25 @@ Quanto mais específico, mais você desce: **in** July → **on** July 10th → 
 
 | Frase | Ouvir |
 |---|---|
-| The keys are **in** my bag. | <Ouvir src="01-preposicoes/in-lugar-1" /> <Ouvir src="01-preposicoes/in-lugar-1" lento /> |
-| She lives **in** London. | <Ouvir src="01-preposicoes/in-lugar-2" /> <Ouvir src="01-preposicoes/in-lugar-2" lento /> |
-| There's a cat **in** the car. | <Ouvir src="01-preposicoes/in-lugar-3" /> <Ouvir src="01-preposicoes/in-lugar-3" lento /> |
+| The keys are **in** my bag. | <Audio src="/audios/01-preposicoes/in-lugar-1.mp3" /> <Audio src="/audios/01-preposicoes/in-lugar-1-lento.mp3" slow /> |
+| She lives **in** London. | <Audio src="/audios/01-preposicoes/in-lugar-2.mp3" /> <Audio src="/audios/01-preposicoes/in-lugar-2-lento.mp3" slow /> |
+| There's a cat **in** the car. | <Audio src="/audios/01-preposicoes/in-lugar-3.mp3" /> <Audio src="/audios/01-preposicoes/in-lugar-3-lento.mp3" slow /> |
 
 ### ON: em cima de uma superfície
 
 | Frase | Ouvir |
 |---|---|
-| The book is **on** the table. | <Ouvir src="01-preposicoes/on-lugar-1" /> <Ouvir src="01-preposicoes/on-lugar-1" lento /> |
-| There's a picture **on** the wall. | <Ouvir src="01-preposicoes/on-lugar-2" /> <Ouvir src="01-preposicoes/on-lugar-2" lento /> |
-| I'm **on** the bus. | <Ouvir src="01-preposicoes/on-lugar-3" /> <Ouvir src="01-preposicoes/on-lugar-3" lento /> |
+| The book is **on** the table. | <Audio src="/audios/01-preposicoes/on-lugar-1.mp3" /> <Audio src="/audios/01-preposicoes/on-lugar-1-lento.mp3" slow /> |
+| There's a picture **on** the wall. | <Audio src="/audios/01-preposicoes/on-lugar-2.mp3" /> <Audio src="/audios/01-preposicoes/on-lugar-2-lento.mp3" slow /> |
+| I'm **on** the bus. | <Audio src="/audios/01-preposicoes/on-lugar-3.mp3" /> <Audio src="/audios/01-preposicoes/on-lugar-3-lento.mp3" slow /> |
 
 ### AT: um ponto específico
 
 | Frase | Ouvir |
 |---|---|
-| I'm **at** home. | <Ouvir src="01-preposicoes/at-lugar-1" /> <Ouvir src="01-preposicoes/at-lugar-1" lento /> |
-| Let's meet **at** the bus stop. | <Ouvir src="01-preposicoes/at-lugar-2" /> <Ouvir src="01-preposicoes/at-lugar-2" lento /> |
-| She is **at** work. | <Ouvir src="01-preposicoes/at-lugar-3" /> <Ouvir src="01-preposicoes/at-lugar-3" lento /> |
+| I'm **at** home. | <Audio src="/audios/01-preposicoes/at-lugar-1.mp3" /> <Audio src="/audios/01-preposicoes/at-lugar-1-lento.mp3" slow /> |
+| Let's meet **at** the bus stop. | <Audio src="/audios/01-preposicoes/at-lugar-2.mp3" /> <Audio src="/audios/01-preposicoes/at-lugar-2-lento.mp3" slow /> |
+| She is **at** work. | <Audio src="/audios/01-preposicoes/at-lugar-3.mp3" /> <Audio src="/audios/01-preposicoes/at-lugar-3-lento.mp3" slow /> |
 
 > ⚠️ **Transporte:** **on** the bus / train / plane (dá para ficar em pé e andar dentro), mas **in** the car / taxi (você só entra e senta).
 
@@ -129,11 +93,11 @@ Ouça o diálogo inteiro primeiro **sem ler**. Depois ouça de novo acompanhando
 
 | Quem | Fala | Ouvir |
 |---|---|---|
-| Anna | Hi, Tom! Are you free **on** Saturday? | <Ouvir src="01-preposicoes/dialogo-1" /> <Ouvir src="01-preposicoes/dialogo-1" lento /> |
-| Tom | **In** the morning, no. I'm **at** the gym **at** nine. | <Ouvir src="01-preposicoes/dialogo-2" /> <Ouvir src="01-preposicoes/dialogo-2" lento /> |
-| Anna | What about **in** the afternoon? | <Ouvir src="01-preposicoes/dialogo-3" /> <Ouvir src="01-preposicoes/dialogo-3" lento /> |
-| Tom | Sure! Let's meet **at** the café **on** Main Street **at** three. | <Ouvir src="01-preposicoes/dialogo-4" /> <Ouvir src="01-preposicoes/dialogo-4" lento /> |
-| Anna | Great! See you **on** Saturday. | <Ouvir src="01-preposicoes/dialogo-5" /> <Ouvir src="01-preposicoes/dialogo-5" lento /> |
+| Anna | Hi, Tom! Are you free **on** Saturday? | <Audio src="/audios/01-preposicoes/dialogo-1.mp3" /> <Audio src="/audios/01-preposicoes/dialogo-1-lento.mp3" slow /> |
+| Tom | **In** the morning, no. I'm **at** the gym **at** nine. | <Audio src="/audios/01-preposicoes/dialogo-2.mp3" /> <Audio src="/audios/01-preposicoes/dialogo-2-lento.mp3" slow /> |
+| Anna | What about **in** the afternoon? | <Audio src="/audios/01-preposicoes/dialogo-3.mp3" /> <Audio src="/audios/01-preposicoes/dialogo-3-lento.mp3" slow /> |
+| Tom | Sure! Let's meet **at** the café **on** Main Street **at** three. | <Audio src="/audios/01-preposicoes/dialogo-4.mp3" /> <Audio src="/audios/01-preposicoes/dialogo-4-lento.mp3" slow /> |
+| Anna | Great! See you **on** Saturday. | <Audio src="/audios/01-preposicoes/dialogo-5.mp3" /> <Audio src="/audios/01-preposicoes/dialogo-5-lento.mp3" slow /> |
 
 Depois, responda as perguntas sobre o diálogo nos [exercícios](02-exercicios.mdx).
 
@@ -145,9 +109,9 @@ Depois, responda as perguntas sobre o diálogo nos [exercícios](02-exercicios.m
 
 Toque a pergunta, **pause** e responda em voz alta com uma frase completa. Depois ouça uma resposta modelo e compare.
 
-**1.** <Ouvir src="01-preposicoes/fala-1-pergunta">What time do you wake up?</Ouvir>
+**1.** <Audio src="/audios/01-preposicoes/fala-1-pergunta.mp3">What time do you wake up?</Audio>
 
-Resposta modelo: <Ouvir src="01-preposicoes/fala-1-resposta" /> <Ouvir src="01-preposicoes/fala-1-resposta" lento />
+Resposta modelo: <Audio src="/audios/01-preposicoes/fala-1-resposta.mp3" /> <Audio src="/audios/01-preposicoes/fala-1-resposta-lento.mp3" slow />
 
 <details>
 <summary>Ver o texto da resposta</summary>
@@ -156,9 +120,9 @@ I wake up **at** seven o'clock.
 
 </details>
 
-**2.** <Ouvir src="01-preposicoes/fala-2-pergunta">Where do you live?</Ouvir>
+**2.** <Audio src="/audios/01-preposicoes/fala-2-pergunta.mp3">Where do you live?</Audio>
 
-Resposta modelo: <Ouvir src="01-preposicoes/fala-2-resposta" /> <Ouvir src="01-preposicoes/fala-2-resposta" lento />
+Resposta modelo: <Audio src="/audios/01-preposicoes/fala-2-resposta.mp3" /> <Audio src="/audios/01-preposicoes/fala-2-resposta-lento.mp3" slow />
 
 <details>
 <summary>Ver o texto da resposta</summary>
@@ -167,9 +131,9 @@ I live **in** São Paulo, **in** Brazil.
 
 </details>
 
-**3.** <Ouvir src="01-preposicoes/fala-3-pergunta">When is your birthday?</Ouvir>
+**3.** <Audio src="/audios/01-preposicoes/fala-3-pergunta.mp3">When is your birthday?</Audio>
 
-Resposta modelo: <Ouvir src="01-preposicoes/fala-3-resposta" /> <Ouvir src="01-preposicoes/fala-3-resposta" lento />
+Resposta modelo: <Audio src="/audios/01-preposicoes/fala-3-resposta.mp3" /> <Audio src="/audios/01-preposicoes/fala-3-resposta-lento.mp3" slow />
 
 <details>
 <summary>Ver o texto da resposta</summary>
@@ -178,9 +142,9 @@ My birthday is **in** March. It's **on** March fifth.
 
 </details>
 
-**4.** <Ouvir src="01-preposicoes/fala-4-pergunta">Where are you right now?</Ouvir>
+**4.** <Audio src="/audios/01-preposicoes/fala-4-pergunta.mp3">Where are you right now?</Audio>
 
-Resposta modelo: <Ouvir src="01-preposicoes/fala-4-resposta" /> <Ouvir src="01-preposicoes/fala-4-resposta" lento />
+Resposta modelo: <Audio src="/audios/01-preposicoes/fala-4-resposta.mp3" /> <Audio src="/audios/01-preposicoes/fala-4-resposta-lento.mp3" slow />
 
 <details>
 <summary>Ver o texto da resposta</summary>

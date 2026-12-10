@@ -35,15 +35,14 @@ scripts/gerar-audios.sh --force  # regera tudo
 
 ## Componentes das lições
 
-Lições e exercícios são `.mdx` e definem os componentes no próprio topo (a lição só precisa do `Ouvir`; os exercícios têm todos) — só `export`, sem `import`, para funcionar em qualquer leitor MDX. Nenhum tem estilo próprio.
+Lições e exercícios são `.mdx` e usam os componentes prontos do GitCourse (documentação em `/docs/mdx-components` no GitCourse). Nenhum código roda a partir do curso: os arquivos só usam as tags, sem `import` nem `export`.
 
 | Componente | Uso |
 |---|---|
-| `<Ouvir src="02-passado/reg-1" />` | botão que toca o áudio na página (`lento` para a versão devagar; clicar de novo para) |
-| `<Escolha pergunta="..." opcoes={[...]} certa="...">explicação</Escolha>` | múltipla escolha com correção na hora; `certa` aceita lista quando há mais de uma resposta |
-| `<Digitar pergunta="..." audio="..." resposta="..." aceitar={[...]}>explicação</Digitar>` | resposta digitada (ditado e verbos); ignora maiúsculas e pontuação e marca as palavras erradas |
+| `<Audio src="/audios/02-passado/reg-1.mp3" />` | botão que toca o áudio na página; `slow` mostra a tartaruga para a versão `-lento`; clicar de novo para |
+| `<Choice question="..." options={[...]} answer="...">explicação</Choice>` | múltipla escolha com correção na hora; `answer` aceita lista quando há mais de uma resposta; `<Prompt>` dentro para pergunta com áudio |
+| `<TextAnswer question="..." audio="..." slowAudio="..." answer="..." accept={[...]}>explicação</TextAnswer>` | resposta digitada (ditado e verbos); ignora maiúsculas e pontuação e marca as palavras erradas |
 
 Nos dois exercícios a explicação fica em **Mostrar resposta**, que abre sozinho quando o aluno acerta.
 
-Os áudios vêm do jsDelivr (`cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/...`), que serve os mp3 do repositório com o tipo certo para o navegador tocar direto. Áudio novo só toca depois do push.
-
+Os caminhos dos áudios começam em `/`, a raiz do repositório. O GitCourse busca os mp3 no mesmo commit da lição. Áudio novo só toca depois do push.

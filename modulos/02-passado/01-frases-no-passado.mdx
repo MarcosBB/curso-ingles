@@ -1,39 +1,3 @@
-export const AUDIOS = "https://cdn.jsdelivr.net/gh/MarcosBB/curso-ingles@main/audios/"
-
-export const player = { audio: null, botao: null }
-
-export const tocar = (url, botao) => {
-  const { audio, botao: anterior } = player
-  if (audio) {
-    audio.pause()
-    player.audio = null
-    player.botao = null
-    if (anterior === botao) return
-  }
-  const novo = new window.Audio(url)
-  player.audio = novo
-  player.botao = botao
-  const fim = () => {
-    if (player.audio === novo) {
-      player.audio = null
-      player.botao = null
-    }
-  }
-  novo.addEventListener("ended", fim)
-  novo.addEventListener("error", fim)
-  novo.play().catch(fim)
-}
-
-export const Ouvir = ({ src, lento, children }) => (
-  <button
-    type="button"
-    title={lento ? "Tocar mais devagar" : "Tocar"}
-    onClick={(e) => tocar(AUDIOS + src + (lento ? "-lento" : "") + ".mp3", e.currentTarget)}
-  >
-    {lento ? "🐢" : "🔊"} {children || (lento ? "devagar" : "ouvir")}
-  </button>
-)
-
 # Frases no passado (Simple Past)
 
 > **Objetivo:** contar o que você fez ontem, no fim de semana ou nas férias, usando o **Simple Past**, e treinar a pronúncia do **-ed**, que é onde todo mundo tropeça.
@@ -50,12 +14,12 @@ A regra é simples: **verbo + ed**. *work → worked*, *play → played*, *visit
 
 | Frase | Ouvir |
 |---|---|
-| I **worked** late yesterday. | <Ouvir src="02-passado/reg-1" /> <Ouvir src="02-passado/reg-1" lento /> |
-| We **watched** a movie last night. | <Ouvir src="02-passado/reg-2" /> <Ouvir src="02-passado/reg-2" lento /> |
-| She **played** the guitar at the party. | <Ouvir src="02-passado/reg-3" /> <Ouvir src="02-passado/reg-3" lento /> |
-| I **called** my mom on Sunday. | <Ouvir src="02-passado/reg-4" /> <Ouvir src="02-passado/reg-4" lento /> |
-| He **visited** his grandma last week. | <Ouvir src="02-passado/reg-5" /> <Ouvir src="02-passado/reg-5" lento /> |
-| They **needed** help with the bags. | <Ouvir src="02-passado/reg-6" /> <Ouvir src="02-passado/reg-6" lento /> |
+| I **worked** late yesterday. | <Audio src="/audios/02-passado/reg-1.mp3" /> <Audio src="/audios/02-passado/reg-1-lento.mp3" slow /> |
+| We **watched** a movie last night. | <Audio src="/audios/02-passado/reg-2.mp3" /> <Audio src="/audios/02-passado/reg-2-lento.mp3" slow /> |
+| She **played** the guitar at the party. | <Audio src="/audios/02-passado/reg-3.mp3" /> <Audio src="/audios/02-passado/reg-3-lento.mp3" slow /> |
+| I **called** my mom on Sunday. | <Audio src="/audios/02-passado/reg-4.mp3" /> <Audio src="/audios/02-passado/reg-4-lento.mp3" slow /> |
+| He **visited** his grandma last week. | <Audio src="/audios/02-passado/reg-5.mp3" /> <Audio src="/audios/02-passado/reg-5-lento.mp3" slow /> |
+| They **needed** help with the bags. | <Audio src="/audios/02-passado/reg-6.mp3" /> <Audio src="/audios/02-passado/reg-6-lento.mp3" slow /> |
 
 > ✏️ **Ortografia:** verbo terminado em consoante + **y** troca por **ied** (*study → studied*). Verbo curto terminado em consoante-vogal-consoante dobra a última letra (*stop → stopped*).
 
@@ -65,9 +29,9 @@ O **-ed** quase nunca soa como "éd". Ouça cada grupo e repita:
 
 | Som | Quando | Exemplos | Ouvir |
 |---|---|---|---|
-| **/t/** | depois de sons "secos" (k, p, s, sh, ch, f) | worked, watched, stopped, talked | <Ouvir src="02-passado/ed-t" /> <Ouvir src="02-passado/ed-t" lento /> |
-| **/d/** | depois de vogais e sons "vibrados" (l, n, m, v, g...) | played, called, lived, opened | <Ouvir src="02-passado/ed-d" /> <Ouvir src="02-passado/ed-d" lento /> |
-| **/ɪd/** | só depois de **t** ou **d** | wanted, needed, visited, started | <Ouvir src="02-passado/ed-id" /> <Ouvir src="02-passado/ed-id" lento /> |
+| **/t/** | depois de sons "secos" (k, p, s, sh, ch, f) | worked, watched, stopped, talked | <Audio src="/audios/02-passado/ed-t.mp3" /> <Audio src="/audios/02-passado/ed-t-lento.mp3" slow /> |
+| **/d/** | depois de vogais e sons "vibrados" (l, n, m, v, g...) | played, called, lived, opened | <Audio src="/audios/02-passado/ed-d.mp3" /> <Audio src="/audios/02-passado/ed-d-lento.mp3" slow /> |
+| **/ɪd/** | só depois de **t** ou **d** | wanted, needed, visited, started | <Audio src="/audios/02-passado/ed-id.mp3" /> <Audio src="/audios/02-passado/ed-id-lento.mp3" slow /> |
 
 > ⚠️ *worked* soa como **"uórkt"** (uma sílaba só), não "uór-quéd". Só ganha sílaba extra quando o verbo termina em **t** ou **d**: *want-ed*, *need-ed*.
 
@@ -79,16 +43,16 @@ Esses não seguem a regra do -ed: precisam ser decorados. Comece por estes 10, q
 
 | Presente | Passado | Exemplo | Ouvir |
 |---|---|---|---|
-| go | **went** | I went to the market yesterday. | <Ouvir src="02-passado/irr-go" /> <Ouvir src="02-passado/irr-go" lento /> |
-| have | **had** | We had pizza for dinner. | <Ouvir src="02-passado/irr-have" /> <Ouvir src="02-passado/irr-have" lento /> |
-| see | **saw** | I saw a great movie last night. | <Ouvir src="02-passado/irr-see" /> <Ouvir src="02-passado/irr-see" lento /> |
-| eat | **ate** | She ate all the cake. | <Ouvir src="02-passado/irr-eat" /> <Ouvir src="02-passado/irr-eat" lento /> |
-| make | **made** | My dad made breakfast. | <Ouvir src="02-passado/irr-make" /> <Ouvir src="02-passado/irr-make" lento /> |
-| get | **got** | I got a new job last month. | <Ouvir src="02-passado/irr-get" /> <Ouvir src="02-passado/irr-get" lento /> |
-| take | **took** | We took a taxi to the airport. | <Ouvir src="02-passado/irr-take" /> <Ouvir src="02-passado/irr-take" lento /> |
-| buy | **bought** | He bought a new car. | <Ouvir src="02-passado/irr-buy" /> <Ouvir src="02-passado/irr-buy" lento /> |
-| come | **came** | They came home late. | <Ouvir src="02-passado/irr-come" /> <Ouvir src="02-passado/irr-come" lento /> |
-| do | **did** | I did my homework. | <Ouvir src="02-passado/irr-do" /> <Ouvir src="02-passado/irr-do" lento /> |
+| go | **went** | I went to the market yesterday. | <Audio src="/audios/02-passado/irr-go.mp3" /> <Audio src="/audios/02-passado/irr-go-lento.mp3" slow /> |
+| have | **had** | We had pizza for dinner. | <Audio src="/audios/02-passado/irr-have.mp3" /> <Audio src="/audios/02-passado/irr-have-lento.mp3" slow /> |
+| see | **saw** | I saw a great movie last night. | <Audio src="/audios/02-passado/irr-see.mp3" /> <Audio src="/audios/02-passado/irr-see-lento.mp3" slow /> |
+| eat | **ate** | She ate all the cake. | <Audio src="/audios/02-passado/irr-eat.mp3" /> <Audio src="/audios/02-passado/irr-eat-lento.mp3" slow /> |
+| make | **made** | My dad made breakfast. | <Audio src="/audios/02-passado/irr-make.mp3" /> <Audio src="/audios/02-passado/irr-make-lento.mp3" slow /> |
+| get | **got** | I got a new job last month. | <Audio src="/audios/02-passado/irr-get.mp3" /> <Audio src="/audios/02-passado/irr-get-lento.mp3" slow /> |
+| take | **took** | We took a taxi to the airport. | <Audio src="/audios/02-passado/irr-take.mp3" /> <Audio src="/audios/02-passado/irr-take-lento.mp3" slow /> |
+| buy | **bought** | He bought a new car. | <Audio src="/audios/02-passado/irr-buy.mp3" /> <Audio src="/audios/02-passado/irr-buy-lento.mp3" slow /> |
+| come | **came** | They came home late. | <Audio src="/audios/02-passado/irr-come.mp3" /> <Audio src="/audios/02-passado/irr-come-lento.mp3" slow /> |
+| do | **did** | I did my homework. | <Audio src="/audios/02-passado/irr-do.mp3" /> <Audio src="/audios/02-passado/irr-do-lento.mp3" slow /> |
 
 ---
 
@@ -98,9 +62,9 @@ Para negar, use **didn't** e o verbo volta para a forma normal (sem -ed, sem for
 
 | Frase | Ouvir |
 |---|---|
-| I **didn't go** to work yesterday. | <Ouvir src="02-passado/neg-1" /> <Ouvir src="02-passado/neg-1" lento /> |
-| She **didn't call** me. | <Ouvir src="02-passado/neg-2" /> <Ouvir src="02-passado/neg-2" lento /> |
-| We **didn't have** time. | <Ouvir src="02-passado/neg-3" /> <Ouvir src="02-passado/neg-3" lento /> |
+| I **didn't go** to work yesterday. | <Audio src="/audios/02-passado/neg-1.mp3" /> <Audio src="/audios/02-passado/neg-1-lento.mp3" slow /> |
+| She **didn't call** me. | <Audio src="/audios/02-passado/neg-2.mp3" /> <Audio src="/audios/02-passado/neg-2-lento.mp3" slow /> |
+| We **didn't have** time. | <Audio src="/audios/02-passado/neg-3.mp3" /> <Audio src="/audios/02-passado/neg-3-lento.mp3" slow /> |
 
 > ❌ *I didn't **went***. ✅ *I didn't **go***. O **didn't** já carrega o passado.
 
@@ -110,10 +74,10 @@ Para negar, use **didn't** e o verbo volta para a forma normal (sem -ed, sem for
 
 | Frase | Ouvir |
 |---|---|
-| **Did** you **sleep** well? Yes, I did. | <Ouvir src="02-passado/perg-1" /> <Ouvir src="02-passado/perg-1" lento /> |
-| **Did** she **like** the movie? No, she didn't. | <Ouvir src="02-passado/perg-2" /> <Ouvir src="02-passado/perg-2" lento /> |
-| What **did** you **do** last weekend? | <Ouvir src="02-passado/perg-3" /> <Ouvir src="02-passado/perg-3" lento /> |
-| Where **did** you **go** on vacation? | <Ouvir src="02-passado/perg-4" /> <Ouvir src="02-passado/perg-4" lento /> |
+| **Did** you **sleep** well? Yes, I did. | <Audio src="/audios/02-passado/perg-1.mp3" /> <Audio src="/audios/02-passado/perg-1-lento.mp3" slow /> |
+| **Did** she **like** the movie? No, she didn't. | <Audio src="/audios/02-passado/perg-2.mp3" /> <Audio src="/audios/02-passado/perg-2-lento.mp3" slow /> |
+| What **did** you **do** last weekend? | <Audio src="/audios/02-passado/perg-3.mp3" /> <Audio src="/audios/02-passado/perg-3-lento.mp3" slow /> |
+| Where **did** you **go** on vacation? | <Audio src="/audios/02-passado/perg-4.mp3" /> <Audio src="/audios/02-passado/perg-4-lento.mp3" slow /> |
 
 Respostas curtas: **Yes, I did.** / **No, I didn't.** Não repita o verbo principal.
 
@@ -136,7 +100,7 @@ Palavras que avisam "isso é passado":
 2. Responda as perguntas da história nos [exercícios](02-exercicios.mdx).
 3. Abra o texto, ouça de novo lendo e, por fim, leia **em voz alta junto com o áudio**.
 
-<Ouvir src="02-passado/historia">ouvir a história</Ouvir> <Ouvir src="02-passado/historia" lento />
+<Audio src="/audios/02-passado/historia.mp3">ouvir a história</Audio> <Audio src="/audios/02-passado/historia-lento.mp3" slow />
 
 <details>
 <summary>Mostrar o texto da história (só depois de ouvir!)</summary>
@@ -151,9 +115,9 @@ Palavras que avisam "isso é passado":
 
 Toque a pergunta, **pause** e responda em voz alta falando da **sua** vida. Depois ouça a resposta modelo.
 
-**1.** <Ouvir src="02-passado/fala-1-pergunta">What did you do yesterday?</Ouvir>
+**1.** <Audio src="/audios/02-passado/fala-1-pergunta.mp3">What did you do yesterday?</Audio>
 
-Resposta modelo: <Ouvir src="02-passado/fala-1-resposta" /> <Ouvir src="02-passado/fala-1-resposta" lento />
+Resposta modelo: <Audio src="/audios/02-passado/fala-1-resposta.mp3" /> <Audio src="/audios/02-passado/fala-1-resposta-lento.mp3" slow />
 
 <details>
 <summary>Ver o texto da resposta</summary>
@@ -162,9 +126,9 @@ Yesterday I **worked** from home and **cooked** dinner.
 
 </details>
 
-**2.** <Ouvir src="02-passado/fala-2-pergunta">What did you eat last night?</Ouvir>
+**2.** <Audio src="/audios/02-passado/fala-2-pergunta.mp3">What did you eat last night?</Audio>
 
-Resposta modelo: <Ouvir src="02-passado/fala-2-resposta" /> <Ouvir src="02-passado/fala-2-resposta" lento />
+Resposta modelo: <Audio src="/audios/02-passado/fala-2-resposta.mp3" /> <Audio src="/audios/02-passado/fala-2-resposta-lento.mp3" slow />
 
 <details>
 <summary>Ver o texto da resposta</summary>
@@ -173,9 +137,9 @@ I **ate** rice, beans and chicken.
 
 </details>
 
-**3.** <Ouvir src="02-passado/fala-3-pergunta">Where did you go last weekend?</Ouvir>
+**3.** <Audio src="/audios/02-passado/fala-3-pergunta.mp3">Where did you go last weekend?</Audio>
 
-Resposta modelo: <Ouvir src="02-passado/fala-3-resposta" /> <Ouvir src="02-passado/fala-3-resposta" lento />
+Resposta modelo: <Audio src="/audios/02-passado/fala-3-resposta.mp3" /> <Audio src="/audios/02-passado/fala-3-resposta-lento.mp3" slow />
 
 <details>
 <summary>Ver o texto da resposta</summary>
@@ -184,9 +148,9 @@ I **went** to the beach with my friends.
 
 </details>
 
-**4.** <Ouvir src="02-passado/fala-4-pergunta">Did you watch a movie this week?</Ouvir>
+**4.** <Audio src="/audios/02-passado/fala-4-pergunta.mp3">Did you watch a movie this week?</Audio>
 
-Resposta modelo: <Ouvir src="02-passado/fala-4-resposta" /> <Ouvir src="02-passado/fala-4-resposta" lento />
+Resposta modelo: <Audio src="/audios/02-passado/fala-4-resposta.mp3" /> <Audio src="/audios/02-passado/fala-4-resposta-lento.mp3" slow />
 
 <details>
 <summary>Ver o texto da resposta</summary>
